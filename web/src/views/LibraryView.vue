@@ -203,20 +203,11 @@ function openAnime(id: number) {
   dialogs.openAnimeDetail(id, anime)
 }
 
-/* 「/」聚焦搜索，Esc 退出批量管理；弹窗打开或正在输入时不拦截。 */
-const search = ref<{ focus: () => void } | null>(null)
-function typing(target: EventTarget | null) {
-  const el = target as HTMLElement | null
-  return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))
-}
+/* Esc 退出批量管理；「/」聚焦搜索由 SearchInput 的 hotkey 处理。 */
 function onKeydown(event: KeyboardEvent) {
-  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || hasOpenDialog() || typing(event.target)) return
-  if (event.key === '/') {
-    event.preventDefault()
-    search.value?.focus()
-  } else if (event.key === 'Escape' && selecting.value) {
-    toggleMode()
-  }
+  const tag = (event.target as HTMLElement | null)?.tagName
+  if (event.key !== 'Escape' || !selecting.value || event.defaultPrevented || hasOpenDialog() || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+  toggleMode()
 }
 useEventListener(window, 'keydown', onKeydown)
 </script>
@@ -248,7 +239,7 @@ useEventListener(window, 'keydown', onKeydown)
         <h2>{{ resultTitle }}</h2><span role="status">{{ store.loaded.value ? `${list.length} 部` : '加载中…' }}</span><span v-if="date" class="date-context">{{ date }}</span>
         <button v-if="hasFilters" type="button" class="reset-button" @click="clearFilters">清除筛选</button>
       </div>
-      <SearchInput ref="search" v-model="filter" placeholder="搜索番剧名称" width="240px" />
+      <SearchInput v-model="filter" hotkey placeholder="搜索番剧名称" width="240px" />
       <select v-model="scope" class="scope-select" aria-label="资源范围"><option value="all">全部资源</option><option value="empty">无资源</option><option value="saved">有已保存</option></select>
       <BaseButton size="sm" :icon="CalendarSearch" :variant="dateOpen || date ? 'soft' : 'ghost'" :aria-expanded="dateOpen" aria-controls="library-filters" @click="dateOpen = !dateOpen">按日期</BaseButton>
       <select v-model="sort" class="sort-select" aria-label="排序"><option value="recent">最近收录</option><option value="title">名称</option><option value="resources">资源数量</option><option value="rating">评分</option><option value="weekday">更新日</option></select>
@@ -321,15 +312,15 @@ useEventListener(window, 'keydown', onKeydown)
 
 <style scoped>
 .wish-error { margin: 0 0 16px; color: var(--red); font-size: 13px; }
-.library-page :deep(.page-head) { margin-bottom: 22px; padding-bottom: 0; border: 0; }
-.schedule-panel { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+/* 星期筛选是一组紧凑的分段按钮，不再撑满整行 */
+.schedule-panel { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 .schedule-heading { display: flex; align-items: center; gap: 6px; flex: none; font-size: 12px; color: var(--text-2); }
 .schedule-heading svg { width: 14px; height: 14px; }
 .today-button, .reset-button { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; padding: 6px; border-radius: var(--r-xs); }
 .today-button { flex: none; white-space: nowrap; min-height: 36px; }
-.weekday-list { position: relative; display: flex; flex: 1; min-width: 0; gap: 4px; overflow-x: auto; scrollbar-width: thin; padding: 3px; }
+.weekday-list { position: relative; display: flex; flex: 0 1 auto; min-width: 0; gap: 2px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; scrollbar-width: thin; padding: 3px; }
 .weekday-indicator { position: absolute; top: 3px; left: 0; border: 1px solid var(--accent-border); border-radius: var(--r-sm); background: var(--accent-soft); pointer-events: none; transition: transform var(--t-med) var(--ease-out), width var(--t-med) var(--ease-out); }
-.weekday-list button { position: relative; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; transition: color var(--t-med) var(--ease-out); }
+.weekday-list button { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; transition: color var(--t-med) var(--ease-out); }
 .weekday-list button span { font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
 .weekday-list button:hover:not([aria-pressed="true"]) { background: var(--surface-2); }
 .weekday-list button[aria-pressed="true"] { color: var(--accent); font-weight: 650; }
@@ -370,13 +361,17 @@ useEventListener(window, 'keydown', onKeydown)
 @media (max-width: 640px) {
   .library-page :deep(.page-head) { gap: 12px; margin-bottom: 16px; }
   .library-page :deep(.page-desc) { margin-top: 5px; }
-  .schedule-panel { flex-wrap: wrap; gap: 4px 10px; padding: 8px; margin-bottom: 12px; }
-  .weekday-list { order: 1; flex-basis: 100%; }
-  .today-button { margin-left: auto; }
-  .weekday-list button { padding: 9px 10px; }
-  .library-toolbar { gap: 8px; margin-bottom: 10px; }
-  .results-heading { flex-basis: 100%; }
-  .library-toolbar :deep(.search) { max-width: none; flex-basis: 100%; }
+  .schedule-panel { margin-bottom: 12px; }
+  .schedule-heading { display: none; }
+  .weekday-list { flex: 1; }
+  .weekday-list button { padding: 7px 10px; }
+  /* 手机端三行：结果标题+视图切换、搜索、筛选 */
+  .library-toolbar { gap: 8px; margin-bottom: 12px; }
+  .results-heading { order: 1; flex: 1; min-width: 0; }
+  .view-switch { order: 1; }
+  .library-toolbar :deep(.search) { order: 2; max-width: none; flex-basis: 100%; }
+  .scope-select, .sort-select, .library-toolbar > .btn { order: 3; }
+  .sort-select { margin-left: 0; }
   .batch-toolbar { top: 76px; }
   .batch-hint { display: none; }
   .collection-tabs { margin: 0 0 12px; }

@@ -51,7 +51,8 @@ const excludes = computed(() => splitKeywords(props.feed.exclude_words))
       <BaseButton size="sm" :icon="RefreshCw" :loading="syncing" @click="emit('sync')">立即同步</BaseButton>
       <BaseButton size="sm" variant="ghost" :icon="Pencil" @click="emit('edit')">编辑</BaseButton>
       <BaseButton size="sm" variant="ghost" :icon="paused ? Play : Pause" @click="emit('toggle')">{{ paused ? '启用' : '暂停' }}</BaseButton>
-      <BaseButton size="sm" variant="danger" :icon="Trash2" @click="emit('remove')">删除</BaseButton>
+      <!-- 删除降为右侧图标，避免和「立即同步」同等分量 -->
+      <BaseButton size="sm" variant="ghost" icon-only :icon="Trash2" class="remove" title="删除订阅" aria-label="删除订阅" @click="emit('remove')" />
     </footer>
   </article>
 </template>
@@ -151,4 +152,6 @@ const excludes = computed(() => splitKeywords(props.feed.exclude_words))
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+.remove { margin-left: auto; }
+.remove:hover { color: var(--red); }
 </style>

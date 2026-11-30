@@ -39,6 +39,7 @@ function showRelease() {
 
 <template>
   <aside class="sidebar">
+    <div class="side-brand"><img src="/favicon.svg" width="28" height="28" alt="" /><span>自动追番</span></div>
     <nav class="nav" aria-label="主导航" :style="{ '--active': activeIndex }">
       <span class="nav-indicator" aria-hidden="true" />
       <RouteLink
@@ -58,22 +59,24 @@ function showRelease() {
     <div class="spacer" />
 
     <div class="side-foot">
-      <div class="connection" role="status" :title="connectionText">
+      <div class="connection" role="status">
         <i :class="{ off: store.runtimeError.value, pending: !store.status.value }" aria-hidden="true" />
-        <span class="hidden-label">{{ connectionText }}</span>
+        <span>{{ connectionText }}</span>
       </div>
-      <ServiceTools />
       <button
         type="button"
         class="foot-ver"
         :class="{ hot: update.updateAvailable.value, unread: update.notify.value }"
         :title="versionTitle"
-        :aria-label="versionTitle"
         @click="showRelease"
       >
         <component :is="update.updateAvailable.value ? Sparkles : Info" aria-hidden="true" />
+        <span>{{ update.updateAvailable.value ? '发现新版本' : versionText }}</span>
       </button>
-      <ThemeToggle />
+      <div class="foot-row">
+        <ServiceTools />
+        <ThemeToggle />
+      </div>
     </div>
   </aside>
 </template>
@@ -87,15 +90,25 @@ function showRelease() {
   flex: none;
   display: flex;
   flex-direction: column;
-  padding: 24px 10px 18px;
+  padding: 18px 12px 14px;
   background: var(--surface);
   border-right: 1px solid var(--line);
   overflow: hidden auto;
 }
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.side-brand img { width: 28px; height: 28px; border-radius: 7px; }
 
 .nav {
-  --row: 56px;
-  --gap: 6px;
+  --row: 38px;
+  --gap: 2px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -107,7 +120,7 @@ function showRelease() {
   right: 0;
   top: 0;
   height: var(--row);
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   background: var(--accent-soft);
   transform: translateY(calc(var(--active) * (var(--row) + var(--gap))));
   transition: transform var(--t-med) var(--ease-out);
@@ -117,15 +130,14 @@ function showRelease() {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  gap: 11px;
   height: var(--row);
-  border-radius: var(--r-md);
+  padding: 0 10px;
+  border-radius: var(--r-sm);
   color: var(--text-2);
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 13.5px;
+  font-weight: 550;
   text-decoration: none;
   transition:
     color var(--t-med) var(--ease-out),
@@ -140,39 +152,24 @@ function showRelease() {
 }
 .nav-link.active {
   color: var(--accent);
+  font-weight: 650;
 }
 .nav-ic {
+  width: 18px;
+  height: 18px;
   color: var(--text-3);
-  transition:
-    color var(--t-med) var(--ease-out),
-    transform var(--t-med) var(--ease-spring);
+  transition: color var(--t-med) var(--ease-out);
 }
 .nav-link:hover .nav-ic {
   color: var(--text-2);
-}
-.nav-link:hover:not(.active) .nav-ic {
-  transform: translateY(-2px);
 }
 .nav-link.active .nav-ic {
   color: var(--accent);
 }
 .nav-label {
-  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  line-height: 1.2;
-  animation: fade-in var(--t-med) var(--ease-out) both;
-}
-/* 未选中的项只显示图标，名称保留给读屏 */
-.nav-link:not(.active) .nav-label,
-.hidden-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .spacer {
@@ -181,52 +178,69 @@ function showRelease() {
 }
 .side-foot {
   border-top: 1px solid var(--line);
-  padding-top: 14px;
+  padding-top: 12px;
   margin-top: 12px;
   display: grid;
-  justify-items: center;
-  gap: 10px;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
 }
-.connection { position: relative; display: grid; place-items: center; width: 36px; height: 16px; }
-.connection i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+.connection,
+.foot-ver {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 10px;
+}
+.connection i { width: 7px; height: 7px; margin: 0 5.5px; border-radius: 50%; background: var(--green); flex: none; }
 .connection i.pending { background: var(--text-3); }
 .connection i.off { background: var(--red); }
 .foot-ver {
   position: relative;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  padding: 0;
+  width: 100%;
   border: 0;
-  background: transparent;
-  color: var(--text-3);
-  cursor: pointer;
   border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     color var(--t-fast) var(--ease-out),
     background var(--t-fast) var(--ease-out);
 }
 .foot-ver svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  margin: 0 1px;
+  flex: none;
 }
+.foot-ver span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .foot-ver:hover {
   color: var(--text);
   background: var(--surface-2);
 }
 .foot-ver.hot {
   color: var(--accent);
+  font-weight: 600;
 }
 .foot-ver.unread::after {
   content: "";
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 50%;
+  right: 10px;
   width: 7px;
   height: 7px;
+  translate: 0 -50%;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 2px var(--surface);
 }
+.foot-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.foot-row > :first-child { flex: 1; min-width: 0; }
 </style>

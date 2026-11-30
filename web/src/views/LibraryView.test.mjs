@@ -10,7 +10,7 @@ const compile = source => ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText
 const source = parse(readFileSync(new URL('./LibraryView.vue', import.meta.url), 'utf8')).descriptor.scriptSetup.content
-const compiled = compile(source + '\nexport { weekdayList, weekdayIndicator, chooseDay, date, weekday, clearFilters, library, list, matching, filter, scope, collection, hasFilters, sort, selected, chosen, selectVisible, allSelected, openAnime, loadWishes, wishes, wishError, layout, dateOpen, showToday, collectionTabs, collectionCounts, collectionLabel, selecting, toggleMode, search, onKeydown };')
+const compiled = compile(source + '\nexport { weekdayList, weekdayIndicator, chooseDay, date, weekday, clearFilters, library, list, matching, filter, scope, collection, hasFilters, sort, selected, chosen, selectVisible, allSelected, openAnime, loadWishes, wishes, wishError, layout, dateOpen, showToday, collectionTabs, collectionCounts, collectionLabel, selecting, toggleMode, onKeydown };')
 const schedule = { exports: {} }
 runInNewContext(compile(readFileSync(new URL('../components/library/schedule.ts', import.meta.url), 'utf8')), schedule)
 const types = { exports: {} }
@@ -329,19 +329,9 @@ test('评分与更新日排序，名称排序优先中文名', t => {
   assert.equal(h.list.value.at(-1).id, 3)
 })
 
-test('「/」聚焦搜索，Esc 退出批量管理；输入中或弹窗打开时不拦截', t => {
+test('Esc 退出批量管理；输入中或弹窗打开时不拦截', t => {
   const { h, store, keydown } = fixture(t)
   store.animes.value = [{ id: 7, bangumi_id: 0, title: '本地', item_count: 0, saved_count: 0 }]
-  let focused = 0
-  h.search.value = { focus: () => { focused++ } }
-  const slash = key('/')
-  keydown(slash)
-  assert.equal(focused, 1)
-  assert.equal(slash.prevented, true)
-  const typing = key('/', { tagName: 'INPUT' })
-  keydown(typing)
-  assert.equal(focused, 1)
-  assert.equal(typing.prevented, false)
   h.toggleMode()
   h.selectVisible()
   assert.equal(h.selecting.value, true)
@@ -352,11 +342,8 @@ test('「/」聚焦搜索，Esc 退出批量管理；输入中或弹窗打开时
   assert.equal(h.selected.value.length, 0)
 
   const blocked = fixture(t, { dialogOpen: true })
-  blocked.h.search.value = { focus: () => { focused++ } }
   blocked.h.toggleMode()
-  blocked.keydown(key('/'))
   blocked.keydown(key('Escape'))
-  assert.equal(focused, 1)
   assert.equal(blocked.h.selecting.value, true)
 })
 

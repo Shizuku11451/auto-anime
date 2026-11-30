@@ -169,8 +169,9 @@ const progressLabel = computed(() => `已保存 ${props.anime.saved_count} / ${p
 .rating-badge svg {
   width: 12px;
   height: 12px;
-  color: var(--amber);
-  fill: var(--amber);
+  /* 角标底色两套主题都是深色，星标固定用亮琥珀色 */
+  color: #fbbf24;
+  fill: #fbbf24;
 }
 .body {
   padding: 12px 13px 13px;

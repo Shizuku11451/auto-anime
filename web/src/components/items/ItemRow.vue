@@ -95,13 +95,13 @@ const progressHint = computed(() => {
 <style scoped>
 .item-row {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
-  gap: 14px 16px;
-  align-items: start;
-  padding: 14px 16px;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 10px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
   transition:
     border-color var(--t-med) var(--ease-out),
@@ -112,24 +112,25 @@ const progressHint = computed(() => {
   border-color: var(--line-strong);
   box-shadow: var(--shadow-sm);
 }
-.item-row.failed { border-left: 3px solid var(--red); }
+/* 用内阴影画红条，不挤占内容，缩略图和其他行对齐 */
+.item-row.failed { box-shadow: inset 3px 0 0 var(--red), var(--shadow-sm); }
 .item-row.selected { border-color: var(--accent-border); background: var(--accent-soft); }
-.select-box { display: flex; align-items: flex-start; justify-content: center; padding: 8px 0; cursor: pointer; }
+.select-box { display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .feed-name { overflow-wrap: anywhere; }
 .thumb {
-  width: 54px;
+  width: 36px;
 }
 .info {
   min-width: 0;
   display: grid;
-  gap: 5px;
+  gap: 3px;
 }
 .title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 8px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
 }
@@ -165,12 +166,13 @@ const progressHint = computed(() => {
 .transfer.paused :deep(.bar) { background: var(--gray); }
 .transfer.paused :deep(.glow) { animation: none; display: none; }
 .item-row.selecting {
-  grid-template-columns: 22px 54px minmax(0, 1fr) auto;
+  grid-template-columns: 22px 36px minmax(0, 1fr) auto;
 }
+/* 状态和操作放同一行，压低行高 */
 .side {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row-reverse;
+  align-items: center;
   gap: 10px;
 }
 .actions {
@@ -191,15 +193,13 @@ const progressHint = computed(() => {
 
 @media (max-width: 1100px) {
   .item-row {
-    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
     padding: 12px 13px;
     gap: 10px 12px;
   }
   .item-row.selecting {
-    grid-template-columns: 22px 46px minmax(0, 1fr);
-  }
-  .thumb {
-    width: 46px;
+    grid-template-columns: 22px 36px minmax(0, 1fr);
   }
   .side {
     grid-column: 1 / -1;

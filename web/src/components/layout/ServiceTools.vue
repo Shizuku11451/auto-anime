@@ -10,7 +10,7 @@ const open = ref(false)
 
 <template>
   <div class="service-tools">
-    <BaseButton icon-only variant="ghost" :icon="SlidersHorizontal" title="服务与备份" aria-label="服务与备份" @click="open = true" />
+    <BaseButton block size="sm" :icon="SlidersHorizontal" @click="open = true">服务与备份</BaseButton>
     <BaseDialog :open="open" title="服务与备份" size="sm" @close="open = false">
       <div class="tools-body">
         <RuntimeCard />

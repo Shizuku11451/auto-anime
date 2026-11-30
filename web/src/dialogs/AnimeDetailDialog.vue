@@ -163,6 +163,10 @@ function play(item: ResourceItem) {
               <span v-if="subject && subject.eps > 0">正篇 {{ subject.eps }} 集</span>
               <span v-if="subject && subject.rank > 0">排名 #{{ subject.rank }}</span>
             </div>
+            <div class="banner-actions">
+              <BaseButton :icon="Search" variant="primary" :disabled="cloudOnly && (s.loading || !!s.error)" @click="findResources">找资源并选择下载</BaseButton>
+              <BaseButton v-if="!cloudOnly" :icon="Settings2" @click="dialogs.openAnimeEdit(d)">管理</BaseButton>
+            </div>
           </div>
         </div>
       </section>
@@ -194,9 +198,6 @@ function play(item: ResourceItem) {
             <template v-else>未设置多来源规则，仅按识别标题归并</template>
           </p>
           <p v-if="d.sources?.length" class="hero-sources">来源订阅：{{ d.sources.join('、') }}</p>
-          <div v-if="!cloudOnly" class="hero-actions">
-            <BaseButton size="sm" :icon="Settings2" @click="dialogs.openAnimeEdit(d)">管理</BaseButton>
-          </div>
           <p v-if="relocationText" class="relocation" :class="{ failed: !relocation?.running }" role="status">{{ relocationText }}</p>
         </div>
       </section>
@@ -206,9 +207,7 @@ function play(item: ResourceItem) {
         <p>{{ resourceState }}</p>
         <p v-if="downloadingCount">{{ downloadingCount }} 条资源正在下载或等待下载器完成，尚不代表已保存。</p>
         <p v-if="s.error" class="resource-error" role="alert">资源状态刷新失败：{{ s.error }} <BaseButton size="sm" :loading="s.loading" @click="dialogs.reloadAnimeDetail()">重试</BaseButton></p>
-        <p class="resource-hint">仅检查应用内关联的资源记录，不扫描磁盘上的其他文件。打开详情不会自动订阅或下载。</p>
-        <BaseButton :icon="Search" variant="primary" :disabled="cloudOnly && (s.loading || !!s.error)" @click="findResources">找资源并选择下载</BaseButton>
-        <p class="resource-hint">进入搜索后核对季数、字幕组和版本，再自行选择订阅或下载。</p>
+        <p class="resource-hint">只统计应用内关联的记录，不扫描磁盘；找资源时先核对季数和字幕组再下载。</p>
       </section>
 
       <section v-if="d.voices?.length" class="voices">
@@ -260,10 +259,6 @@ function play(item: ResourceItem) {
           </div>
         </section>
       </div>
-    </template>
-
-    <template #footer>
-      <BaseButton @click="close">关闭</BaseButton>
     </template>
   </BaseDialog>
 </template>
@@ -323,6 +318,8 @@ function play(item: ResourceItem) {
       color-mix(in srgb, var(--surface) 20%, transparent) 54%,
       transparent 70%);
 }
+.banner:not(.has-cover) { min-height: 0; }
+.banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .banner:not(.has-cover) .banner-shade {
   background: linear-gradient(to bottom, transparent 40%, var(--surface) 100%);
 }
@@ -455,12 +452,6 @@ function play(item: ResourceItem) {
   padding: 1px 6px;
   border-radius: 5px;
   background: var(--surface-3);
-}
-.hero-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 2px;
 }
 
 .seasons {
