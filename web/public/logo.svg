@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 270" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 232" fill="none">
   <title>Auto-Anime</title>
   <defs>
-    <linearGradient id="ink" x1="55" y1="170" x2="1040" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#57bfff"/><stop offset=".28" stop-color="#668fff"/><stop offset=".57" stop-color="#9180ff"/><stop offset="1" stop-color="#ee98ea"/></linearGradient>
-    <linearGradient id="orbit" x1="10" y1="120" x2="1090" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#9acaff"/><stop offset=".25" stop-color="#50cfff"/><stop offset=".55" stop-color="#9288ff"/><stop offset="1" stop-color="#f5a6f3"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop stop-color="#3a1c4a"/><stop offset="1" stop-color="#160f22"/></linearGradient>
+    <linearGradient id="ring" x1="120" y1="420" x2="400" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#f0508c" stop-opacity=".15"/><stop offset=".55" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ffd6e6"/></linearGradient>
+    <linearGradient id="tri" x1="200" y1="190" x2="340" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb3cf"/><stop offset="1" stop-color="#f0508c"/></linearGradient>
+    <linearGradient id="ink" x1="55" y1="170" x2="1040" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#ff8ab3"/><stop offset=".5" stop-color="#f0508c"/><stop offset="1" stop-color="#c23a8a"/></linearGradient>
     <path id="a" fill-rule="evenodd" d="M5 27H68Q94 27 94 51V127H60V117Q49 131 25 131Q0 131 0 109V97Q0 69 33 69H60V62Q60 55 52 55H0ZM60 88H43Q32 88 32 101Q32 107 40 107Q60 107 60 88Z"/>
-    <path id="star" d="M0-43C8-12 12-8 43 0C12 8 8 12 0 43C-8 12-12 8-43 0C-12-8-8-12 0-43Z"/>
   </defs>
-  <g fill="url(#orbit)">
-    <path d="M17 189C-44 150 123 92 203 72L217 75C101 111-3 163 61 187L56 191C37 192 24 191 17 189Z"/>
-    <path d="M276 54C425 13 650-10 739 18C827 47 704 89 654 103C736 65 737 46 678 39C552 22 385 47 291 62Z"/>
-    <path d="M969 100C1080 90 1155 158 1023 194L1016 193C1116 149 1065 111 969 100Z"/>
-    <path d="M210 218C329 226 448 214 527 191C427 239 286 235 210 218Z"/>
-    <path d="M479 235C624 228 756 210 838 196C864 193 885 195 905 197C765 241 627 249 479 235Z"/>
-  </g>
+  <g transform="translate(0 16) scale(.39)">
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M351.1 142.6A148 148 0 1 1 230.3 110.2" fill="none" stroke="url(#ring)" stroke-width="38" stroke-linecap="round"/>
+  <path d="M220 196V316L322 256Z" fill="url(#tri)" stroke="url(#tri)" stroke-width="30" stroke-linejoin="round"/>
+  <g transform="translate(351.1 142.6) rotate(10)"><path d="M0-64Q8-8 64 0Q8 8 0 64Q-8 8-64 0Q-8-8 0-64Z" fill="#fff"/></g>
+</g>
   <!-- Hand-drawn letter contours, with no embedded image or font dependency. -->
-  <g fill="url(#ink)" transform="translate(127 58) skewX(-16)">
+  <g fill="url(#ink)" transform="translate(250 22) skewX(-16)">
     <use href="#a"/>
     <path d="M107 27H142V98Q142 105 150 105H160Q168 105 168 97V27H203V101Q203 128 173 128H134Q107 128 107 104Z"/>
     <path d="M222 3H259V27H280V51H259V94Q259 103 268 103H286V128H247Q222 128 222 103V51H212V27H222Z"/>
@@ -26,5 +26,7 @@
     <path d="M716 27H753Q772 27 780 33Q790 27 806 27H820Q852 27 852 57V128H817V64Q817 57 810 57H802V128H768V64Q768 57 760 57H751V128H716Z"/>
     <path fill-rule="evenodd" d="M896 27H927Q955 27 955 51V64Q955 86 931 86H900V96Q900 106 911 106H951V128H895Q866 128 866 101V58Q866 27 896 27ZM900 64H922V56Q922 49 915 49H908Q900 49 900 57Z"/>
   </g>
-  <g><use href="#star" fill="#9392ff" transform="translate(239 63) scale(1.02)"/><use href="#star" fill="#d18def" transform="translate(1021 91) scale(.8)"/><use href="#star" fill="#b08cf5" transform="translate(947 222) scale(.48)"/></g>
+  <!-- オートアニメ, hand-drawn katakana strokes -->
+  <g transform="translate(222 170) scale(.5)" stroke="url(#ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M16 34H84M58 10V84Q58 92 48 89M54 40Q40 66 16 82" transform="translate(0 0)"/><path d="M12 52H88" transform="translate(64 0)"/><path d="M36 10V90M40 42L78 60" transform="translate(128 0)"/><path d="M16 20H84Q78 40 58 52M48 42Q48 74 22 90" transform="translate(192 0)"/><path d="M24 28H76M12 78H88" transform="translate(256 0)"/><path d="M70 12Q56 58 16 86M30 34Q60 54 82 80" transform="translate(320 0)"/></g>
+  <path d="M440 195H1156" stroke="url(#ink)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
 </svg>
