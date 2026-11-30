@@ -42,7 +42,7 @@ export default defineConfig({
     port: 5173,
     // 本地联调：先启动 Go 服务（默认 8000），再 npm run dev 访问 http://127.0.0.1:5173/
     proxy: {
-      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false },
+      '/api': { target: process.env.API_PROXY ?? 'http://127.0.0.1:8000', changeOrigin: false },
     },
   },
   build: {

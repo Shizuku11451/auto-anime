@@ -440,10 +440,10 @@ function enterPanel() {
                   </div>
                 </div>
               </div>
-              <p v-if="form.mode === 'native'" key="native" class="field-hint direct-hint">
+              <p v-else-if="form.mode === 'native'" key="native" class="field-hint direct-hint">
                 程序内置 BT 引擎，无需安装 qBittorrent；磁力与种子由本程序下载，任务和续传数据保存在数据目录的 bt 子目录，重启后继续。容器部署需已映射 BT 端口段（默认 6881-6890）。
               </p>
-              <p v-else key="direct" class="field-hint direct-hint">
+              <p v-else-if="form.mode === 'direct'" key="direct" class="field-hint direct-hint">
                 本地直链会直接下载 HTTP/HTTPS 资源；磁力链接与种子在没有下载器时会停在「等待下载器」，之后可在设置页补充。
               </p>
             </Transition>
