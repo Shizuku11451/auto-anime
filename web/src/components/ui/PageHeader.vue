@@ -24,9 +24,7 @@ defineProps<{ title: string; description?: string; count?: number }>()
   justify-content: space-between;
   gap: 16px 24px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
   animation: rise-in var(--t-slow) var(--ease-out) both;
 }
 .page-head-text {
@@ -66,18 +64,16 @@ defineProps<{ title: string; description?: string; count?: number }>()
   flex-wrap: wrap;
 }
 @media (max-width: 640px) {
+  /* 手机端标题和操作同行，不再各占一整行 */
   .page-head {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .page-title {
     font-size: 22px;
   }
-  .page-actions {
-    width: 100%;
-  }
-  .page-actions :deep(.btn),
-  .page-actions :deep(.search) {
-    flex: 1;
+  .page-actions :deep(.btn) {
+    height: 36px;
+    padding: 0 12px;
   }
 }
 </style>

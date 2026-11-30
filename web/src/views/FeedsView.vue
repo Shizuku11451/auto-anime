@@ -84,7 +84,7 @@ async function remove(feed: Feed) {
     </PageHeader>
 
     <div v-if="store.feeds.value.length" class="filter-toolbar">
-      <SearchInput v-model="filter" placeholder="搜索订阅、番剧或关键词" />
+      <SearchInput hotkey v-model="filter" placeholder="搜索订阅、番剧或关键词" />
       <select v-model="scope" aria-label="订阅状态"><option value="all">全部订阅</option><option value="active">已启用</option><option value="paused">已暂停</option><option value="error">同步失败</option></select>
       <span class="result-count" role="status">{{ filteredFeeds.length }} 个订阅</span>
     </div>

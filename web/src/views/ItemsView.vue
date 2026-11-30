@@ -211,12 +211,11 @@ async function play(item: Item) {
     <section class="item-filters" aria-label="搜索与筛选">
       <div class="search-line">
         <fieldset :disabled="!!batchRunning" class="search-field">
-          <SearchInput v-model="search" placeholder="搜索番剧、原始标题、字幕组" width="100%" @enter="applySearch" />
+          <SearchInput hotkey v-model="search" placeholder="搜索番剧、原始标题、字幕组" width="100%" @enter="applySearch" />
         </fieldset>
         <BaseButton v-if="hasFilters" size="sm" variant="ghost" :icon="FilterX" :disabled="!!batchRunning" @click="clearFilters">清除筛选</BaseButton>
-        <span class="filter-note">状态数量为全库统计</span>
       </div>
-      <div class="chips" role="group" aria-label="状态筛选">
+      <div class="chips" role="group" aria-label="状态筛选" title="数量为全库统计">
       <button
         v-for="c in chips"
         :key="c.key"
@@ -269,7 +268,7 @@ async function play(item: Item) {
 
     <div v-if="!store.loaded.value" class="list" aria-busy="true">
       <div v-for="i in 5" :key="i" class="sk-row" :style="{ '--i': i }">
-        <SkeletonBlock width="54px" height="81px" radius="9px" />
+        <SkeletonBlock width="36px" height="54px" radius="var(--r-sm)" />
         <div class="sk-lines">
           <SkeletonBlock height="14px" width="52%" />
           <SkeletonBlock height="11px" width="70%" />
@@ -356,10 +355,10 @@ async function play(item: Item) {
 </template>
 
 <style scoped>
-.item-filters { padding: 16px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
-.search-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
-.search-field { flex: 1; min-width: min(100%, 260px); max-width: 460px; padding: 0; margin: 0; border: 0; }
-.filter-note { margin-left: auto; color: var(--text-3); font-size: 12px; }
+/* 搜索和状态筛选合成一行，不再包一层卡片 */
+.item-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.search-line { display: flex; align-items: center; gap: 8px; flex: 0 1 380px; min-width: min(100%, 260px); }
+.search-field { flex: 1; min-width: 0; padding: 0; margin: 0; border: 0; }
 .chips {
   display: flex;
   gap: 6px;
@@ -422,7 +421,7 @@ async function play(item: Item) {
 .list {
   position: relative;
   display: grid;
-  gap: 10px;
+  gap: 6px;
 }
 .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 16px 0 12px; scroll-margin-top: 20px; }
 .result-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--text-2); font-size: 13px; }
@@ -437,11 +436,11 @@ async function play(item: Item) {
 .empty-link { color: var(--accent); font-size: 13px; padding: 8px 12px; }
 .sk-row {
   display: grid;
-  grid-template-columns: 54px 1fr;
-  gap: 16px;
-  padding: 14px 16px;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   background: var(--surface);
   animation: fade-in var(--t-slow) var(--ease-out) both;
   animation-delay: calc(var(--i) * 50ms);
@@ -459,10 +458,10 @@ async function play(item: Item) {
   .list-heading { scroll-margin-top: calc(90px + env(safe-area-inset-top)); }
 }
 @media (max-width: 640px) {
-  .item-filters { padding: 12px; }
-  .search-field { flex-basis: 100%; max-width: none; }
-  .filter-note { font-size: 11px; }
-  .chip { height: 34px; padding-left: 10px; font-size: 12px; }
+  .search-line { flex-basis: 100%; }
+  /* 状态标签横向滑动，只占一行 */
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .chip { flex: none; height: 34px; padding-left: 10px; font-size: 12px; }
   .batch-selection { width: 100%; justify-content: space-between; gap: 4px; }
   .batch-actions { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .batch-hint { display: none; }

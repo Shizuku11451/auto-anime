@@ -12,6 +12,7 @@ const menuOpen = ref(false)
 
 <template>
   <header class="m-header">
+    <div class="m-brand"><img src="/favicon.svg" width="26" height="26" alt="" /><span>自动追番</span></div>
     <div class="m-tools">
       <ThemeToggle />
       <BaseButton icon-only :icon="Menu" aria-label="更多操作" @click="menuOpen = true" />
@@ -34,15 +35,17 @@ const menuOpen = ref(false)
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  padding-top: calc(12px + env(safe-area-inset-top));
+  padding: 8px 16px;
+  padding-top: calc(8px + env(safe-area-inset-top));
   background: var(--surface-glass);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
+.m-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; }
+.m-brand img { width: 26px; height: 26px; border-radius: 7px; }
 .m-tools {
   display: flex;
   align-items: center;

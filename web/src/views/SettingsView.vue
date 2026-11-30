@@ -86,9 +86,6 @@ defineExpose({ settings, open })
 </template>
 
 <style scoped>
-.settings {
-  max-width: 1120px;
-}
 .settings-layout {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -97,6 +94,7 @@ defineExpose({ settings, open })
 }
 .settings-content {
   min-width: 0;
+  max-width: 912px;
 }
 .load-error {
   display: flex;
